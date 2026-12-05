@@ -1,7 +1,7 @@
 {
   "id": "mateogonzalezalonso/eurosat-small-track",
   "title": "EuroSAT small track",
-  "code_file": "small_track_colab.ipynb",
+  "code_file": "eurosat_colab.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": "true",

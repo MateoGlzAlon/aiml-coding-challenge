@@ -1,6 +1,6 @@
 # Running the small track on Kaggle
 
-Develop `small_track_colab.ipynb` locally; Claude (or you) pushes it to a Kaggle
+Develop `eurosat_colab.ipynb` locally; Claude (or you) pushes it to a Kaggle
 kernel with a GPU, waits for it to finish, and pulls back the results
 (config, history, checkpoint, submission CSV, experiment log). No Colab, no
 manual uploads. This exists because Kaggle has a scriptable API and free GPU
@@ -69,11 +69,11 @@ quota, whereas Colab only has a browser UI.
 .venv/bin/python scripts/kaggle_run.py
 ```
 
-This copies the current `small_track_colab.ipynb` into `kaggle/small_track/`,
+This copies the current `eurosat_colab.ipynb` into `kaggle/small_track/`,
 pushes it as a new kernel version (GPU on, the cache dataset attached
 read-only), polls until it finishes, and downloads everything it wrote into
 `kaggle_runs/<timestamp>/` - `config.json`, `history.csv`, the checkpoint,
-`submission_small.csv`, plots, and the kernel's log (read that one for a
+`submission_<track>.csv` (the track set by `TRACK`, first line of cell ② at the top), plots, and the kernel's log (read that one for a
 traceback if a run errors out).
 
 Edit Section 3 (settings) between runs the same way you would for Colab -
@@ -88,13 +88,22 @@ inside the kernel. Submit deliberately, after looking at a run's output:
 
 ```bash
 .venv/bin/python scripts/kaggle_run.py --submit
-# or: make submit
+# or: make submit                  (the track set by TRACK at the top of the notebook)
+#     make submit TRACK=medium     (or TRACK=small; changes only the pushed copy)
 ```
 
-Mind the daily submission cap.
+Both tracks submit to the same competition; the message starts with `small track |`
+or `medium track |`. `make submit` always trains a fresh run first. Mind the daily
+submission cap, and before the deadline select one submission per track as final on Kaggle.
+
+After every submission (from here or from Colab), run `make archive` (`make archive N=3` for the
+latest 3). It downloads the submitted CSV from Kaggle, copies the notebook, and writes
+`submissions/<track>/NNN_<run>/` and the `SUBMISSIONS.md` entry (see `scripts/archive_latest.py`).
 
 Useful flags: `--timeout SECONDS` (give up waiting, default 3600),
-`--poll SECONDS` (status-check interval, default 30).
+`--poll SECONDS` (status-check interval, default 30), `--attach` (don't push; wait for, pull and optionally
+submit the version already pushed, e.g. after a lost connection), `--set NAME=VALUE` (change a Section 3
+setting in the pushed copy only, e.g. `--set 'TRACK="medium"'`; repeatable).
 
 ## Checking status
 
@@ -157,7 +166,7 @@ stream live there and nowhere else.
 
 | Path | What |
 |---|---|
-| `small_track_colab.ipynb` | the pipeline, single source of truth (same file Colab would use) |
+| `eurosat_colab.ipynb` | the pipeline, single source of truth (same file Colab would use) |
 | `kaggle/build_cache/` | one-off script kernel that builds the training-data half of the cache |
 | `kaggle/cache_dataset/` | metadata for the published cache dataset (large files gitignored) |
 | `kaggle/small_track/` | `kernel-metadata.json` for the training kernel (notebook copied in at push time, gitignored) |

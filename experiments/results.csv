@@ -1,0 +1,13 @@
+time_utc,name,change,non_course,overrides,run_name,run_dir,val_acc,class_mix_gap,public_score,submitted_by,submission_no
+2026-10-06 10:50:49.423000,label-smoothing-0.1,Label smoothing 0.1,True,"{""LABEL_SMOOTHING"": ""0.1""}",small_20261006_104245,kaggle_runs/20261006_125040,0.9828,0.231,0.61207,experiment_queue.py,16
+2026-10-06 11:00:41.200000,seed-7,"Same settings, seed 7 instead of 42",False,"{""SEED"": ""7""}",small_20261006_105134,kaggle_runs/20261006_130033,0.9861,0.232,0.68226,experiment_queue.py,17
+2026-10-06 11:14:10.050000,fit-on-all,Train on train + validation images (last epoch kept),False,"{""FIT_ON_ALL"": ""True""}",small_20261006_110409,kaggle_runs/20261006_131401,0.99,0.228,0.68834,experiment_queue.py,18
+2026-10-06 11:35:28.203000,drop-b09-only,Drop only B09 (keep B01),False,"{""USE_BANDS"": ""[b for b in TEST_BANDS if b != \""B09\""]""}",small_20261006_112753,kaggle_runs/20261006_133519,0.9835,0.239,0.69068,experiment_queue.py,19
+2026-10-06 11:43:46.573000,aug-offset-0.4,Augmentation offset 0.4 (gain stays 0.2),False,"{""AUG_OFFSET"": ""0.4""}",small_20261006_113613,kaggle_runs/20261006_134338,0.9807,0.248,0.70004,experiment_queue.py,20
+2026-10-06 22:06:30.843000,epochs-50,50 epochs instead of 30,False,"{""EPOCHS"": ""50""}",small_20261006_215417,kaggle_runs/20261007_000622,0.9867,0.234,0.69536,experiment_queue.py,21
+2026-10-06 22:15:30.717000,aug-gain-0.3,Augmentation gain 0.3 (offset stays 0.3),False,"{""AUG_GAIN"": ""0.3""}",small_20261006_220714,kaggle_runs/20261007_001520,0.9831,0.253,0.70004,experiment_queue.py,22
+2026-10-07 08:20:20.667000,lr-3e-3,Learning rate 3e-3 instead of 1e-3,False,"{""LR"": ""3e-3""}",small_20261006_221615,kaggle_runs/20261007_002519,0.9822,0.266,0.69396,experiment_queue.py,23
+2026-10-07 08:31:14.370000,batch-64,Batch size 64 instead of 128,False,"{""BATCH_SIZE"": ""64""}",small_20261007_082117,kaggle_runs/20261007_103106,0.9839,0.256,0.67664,experiment_queue.py,24
+2026-10-07 08:40:05.477000,drop-b01-only,Drop only B01 (keep B09),False,"{""USE_BANDS"": ""[b for b in TEST_BANDS if b != \""B01\""]""}",small_20261007_083302,kaggle_runs/20261007_103956,0.9839,0.207,0.67197,experiment_queue.py,25
+2026-10-07 08:51:28.647000,seed-123,"Same settings, seed 123 instead of 42",False,"{""SEED"": ""123""}",small_20261007_084051,kaggle_runs/20261007_104917,0.9852,0.228,0.67711,experiment_queue.py,26
+2026-10-07 09:01:47.113000,lr-3e-4,Learning rate 3e-4 instead of 1e-3,False,"{""LR"": ""3e-4""}",small_20261007_085240,kaggle_runs/20261007_110138,0.9807,0.241,0.68928,experiment_queue.py,27

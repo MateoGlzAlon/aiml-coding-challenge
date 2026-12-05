@@ -1,6 +1,6 @@
 # Course material (HSG-AIML-Teaching/ML2026-Lab) is a git submodule in ML2026-Lab.
 .DEFAULT_GOAL := help
-.PHONY: help setup update kaggle-venv kaggle-status kaggle-cache-build kaggle-cache-wait kaggle-cache-download kaggle-cache-dataset kaggle-cache submit
+.PHONY: help setup update kaggle-venv kaggle-status kaggle-cache-build kaggle-cache-wait kaggle-cache-download kaggle-cache-dataset kaggle-cache submit archive
 
 help: ## List the available targets
 	@grep -E '^[a-z][a-z0-9-]*:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-20s %s\n", $$1, $$2}'
@@ -46,7 +46,7 @@ kaggle-cache-wait: kaggle-venv ## Poll the cache-build kernel until it finishes 
 	@until .venv/bin/kaggle kernels status $(CACHE_KERNEL) 2>&1 | grep -qE "COMPLETE|ERROR|CANCEL"; do sleep 30; done
 	.venv/bin/kaggle kernels status $(CACHE_KERNEL)
 
-kaggle-cache-download: kaggleLet me directly re-inspect the exact current cell 4 content in the real notebook, since the isolated probe works fine but the real notebook doesn't — something must differ.-venv ## Download the finished cache-build kernel's output into eurosat_cache/
+kaggle-cache-download: kaggle-venv ## Download the finished cache-build kernel's output into eurosat_cache/
 	mkdir -p $(CACHE_DIR)
 	.venv/bin/kaggle kernels output $(CACHE_KERNEL) -p $(CACHE_DIR)
 
@@ -60,5 +60,9 @@ kaggle-cache-dataset: kaggle-venv ## Publish eurosat_cache/*.npy as the private 
 
 kaggle-cache: kaggle-cache-build kaggle-cache-wait kaggle-cache-download kaggle-cache-dataset ## Build + download + publish the training-data cache end to end (one-time)
 
-submit:
-	.venv/bin/python scripts/kaggle_run.py --submit
+submit: ## Train the notebook on Kaggle and submit its CSV (TRACK=small|medium; default: the notebook's TRACK)
+	$(if $(filter-out small medium,$(TRACK)),$(error TRACK must be small or medium, not "$(TRACK)"))
+	.venv/bin/python scripts/kaggle_run.py --submit $(if $(TRACK),--set 'TRACK="$(TRACK)"')
+
+archive: ## Archive the latest Kaggle submission (N=3: the latest 3): CSV, notebook copy, README, SUBMISSIONS.md entry
+	.venv/bin/python scripts/archive_latest.py -n $(or $(N),1)

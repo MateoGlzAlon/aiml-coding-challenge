@@ -2,9 +2,15 @@
 .venv/
 __pycache__/
 kaggle_runs/
+colab_runs/
 kaggle/net_probe/
 eurosat_cache/
 kaggle/cache_dataset/*.npy
 kaggle/cache_dataset/classes.json
 kaggle/cache_dataset/sample_submission.csv
 kaggle/small_track/*.ipynb
+experiments/variants/
+experiments/.lock
+experiments/*.tmp
+submissions/*/*/*.pt
+eurosat_colab.py

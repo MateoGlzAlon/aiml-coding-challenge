@@ -1,6 +1,6 @@
 # Improving the Kaggle score: proposals
 
-*Written 2026-10-05, based on run `small_20261005_072538` of [small_track_colab.ipynb](../small_track_colab.ipynb). None of the changes below have been run yet.*
+*Written 2026-10-05, based on run `small_20261005_072538` of [eurosat_colab.ipynb](../eurosat_colab.ipynb). None of the changes below have been run yet.*
 
 The examples use the small-track notebook, but every proposal applies the same way to the medium track.
 

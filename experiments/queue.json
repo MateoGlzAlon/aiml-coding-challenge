@@ -1,0 +1,218 @@
+{
+  "about": "Experiments for scripts/experiment_queue.py. Each overrides Section 3 settings (or SEED) of eurosat_colab.ipynb; values are Python source. The notebook's current defaults are the baseline (on 2026-10-05: submission #9, public 0.6954). status: pending -> trained -> submitted (or failed). The driver updates this file.",
+  "experiments": [
+    {
+      "name": "label-smoothing-0.1",
+      "change": "Label smoothing 0.1",
+      "why": "Trains towards 90 % instead of 100 % confidence; often makes a model less over-confident on images unlike its training data.",
+      "non_course": true,
+      "overrides": {
+        "LABEL_SMOOTHING": "0.1"
+      },
+      "status": "submitted",
+      "run_dir": "kaggle_runs/20261006_125040/runs/small_20261006_104245",
+      "public_score": "0.61207",
+      "submission_no": 16
+    },
+    {
+      "name": "seed-7",
+      "change": "Same settings, seed 7 instead of 42",
+      "why": "Measures how much the score moves from seed luck alone, so other differences can be judged.",
+      "non_course": false,
+      "overrides": {
+        "SEED": "7"
+      },
+      "status": "submitted",
+      "run_dir": "kaggle_runs/20261006_130033/runs/small_20261006_105134",
+      "public_score": "0.68226",
+      "submission_no": 17
+    },
+    {
+      "name": "fit-on-all",
+      "change": "Train on train + validation images (last epoch kept)",
+      "why": "25 % more labelled images for the final model.",
+      "non_course": false,
+      "overrides": {
+        "FIT_ON_ALL": "True"
+      },
+      "status": "submitted",
+      "run_dir": "kaggle_runs/20261006_131401/runs/small_20261006_110409",
+      "public_score": "0.68834",
+      "submission_no": 18
+    },
+    {
+      "name": "sgd-momentum",
+      "change": "SGD with momentum 0.9, LR 0.05, instead of AdamW",
+      "why": "Lab 3's optimiser; SGD often generalises differently from Adam-type optimisers.",
+      "non_course": false,
+      "overrides": {
+        "OPTIMIZER": "\"sgd\"",
+        "LR": "0.05"
+      },
+      "status": "skipped",
+      "run_dir": "kaggle_runs/20261006_132455/runs/small_20261006_111709",
+      "note": "Trained (kaggle_runs/20261006_132455), not submitted on 2026-10-06: its test predictions put only 13.2 % in SeaLake (#9: 24.4 %); 335 of the 473 SeaLake images it moved are the ones label smoothing moved in #16, which cost 0.083. Expected public score about 0.60. Set status back to 'trained' to submit it anyway."
+    },
+    {
+      "name": "drop-b09-only",
+      "change": "Drop only B09 (keep B01)",
+      "why": "B09 has the most different test distribution (3.6x the spread); dropping B01 and B09 together hurt, but B09 alone was never tried.",
+      "non_course": false,
+      "overrides": {
+        "USE_BANDS": "[b for b in TEST_BANDS if b != \"B09\"]"
+      },
+      "status": "submitted",
+      "run_dir": "kaggle_runs/20261006_133519/runs/small_20261006_112753",
+      "public_score": "0.69068",
+      "submission_no": 19
+    },
+    {
+      "name": "aug-offset-0.4",
+      "change": "Augmentation offset 0.4 (gain stays 0.2)",
+      "why": "The other half of the gain/offset split.",
+      "non_course": false,
+      "overrides": {
+        "AUG_OFFSET": "0.4"
+      },
+      "status": "submitted",
+      "run_dir": "kaggle_runs/20261006_134338/runs/small_20261006_113613",
+      "public_score": "0.70004",
+      "submission_no": 20
+    },
+    {
+      "name": "wider-net",
+      "change": "Wider network, WIDTHS (48, 96, 160, 256) (~892k parameters)",
+      "why": "Uses more of the 1M-parameter budget.",
+      "non_course": false,
+      "overrides": {
+        "WIDTHS": "(48, 96, 160, 256)"
+      },
+      "status": "skipped",
+      "run_dir": "kaggle_runs/20261006_135707/runs/small_20261006_114445",
+      "note": "Trained (kaggle_runs/20261006_135707, 891,914 parameters, val 0.9828), not submitted on 2026-10-06: its test predictions put only 14.1 % in SeaLake (#9: 24.4 %), the same failure as label smoothing (#16, -0.083) and sgd-momentum. Expected public score about 0.61. Set status back to 'trained' to submit it anyway."
+    },
+    {
+      "name": "epochs-50",
+      "change": "50 epochs instead of 30",
+      "why": "Augmented training is harder; more epochs may help.",
+      "non_course": false,
+      "overrides": {
+        "EPOCHS": "50"
+      },
+      "status": "submitted",
+      "run_dir": "kaggle_runs/20261007_000622/runs/small_20261006_215417",
+      "public_score": "0.69536",
+      "submission_no": 21
+    },
+    {
+      "name": "aug-gain-0.3",
+      "change": "Augmentation gain 0.3 (offset stays 0.3)",
+      "why": "0.3/0.5 scored below 0.2/0.3; this separates the effect of the gain from the offset.",
+      "non_course": false,
+      "overrides": {
+        "AUG_GAIN": "0.3"
+      },
+      "status": "submitted",
+      "run_dir": "kaggle_runs/20261007_001520/runs/small_20261006_220714",
+      "public_score": "0.70004",
+      "submission_no": 22
+    },
+    {
+      "name": "lr-3e-3",
+      "change": "Learning rate 3e-3 instead of 1e-3",
+      "why": "A larger learning rate often finds flatter minima, which tend to generalise better.",
+      "non_course": false,
+      "overrides": {
+        "LR": "3e-3"
+      },
+      "status": "submitted",
+      "run_dir": "kaggle_runs/20261007_002519/runs/small_20261006_221615",
+      "public_score": "0.69396",
+      "submission_no": 23
+    },
+    {
+      "name": "batch-64",
+      "change": "Batch size 64 instead of 128",
+      "why": "Smaller batches add gradient noise, another way to generalise better.",
+      "non_course": false,
+      "overrides": {
+        "BATCH_SIZE": "64"
+      },
+      "status": "submitted",
+      "run_dir": "kaggle_runs/20261007_103106/runs/small_20261007_082117",
+      "public_score": "0.67664",
+      "submission_no": 24
+    },
+    {
+      "name": "drop-b01-only",
+      "change": "Drop only B01 (keep B09)",
+      "why": "Dropping B01 and B09 together cost 0.06-0.09; together with drop-b09-only this shows which of the two bands matters.",
+      "non_course": false,
+      "overrides": {
+        "USE_BANDS": "[b for b in TEST_BANDS if b != \"B01\"]"
+      },
+      "status": "submitted",
+      "run_dir": "kaggle_runs/20261007_103956/runs/small_20261007_083302",
+      "public_score": "0.67197",
+      "submission_no": 25
+    },
+    {
+      "name": "seed-123",
+      "change": "Same settings, seed 123 instead of 42",
+      "why": "Seed 7 scored 0.013 below seed 42 (#17), more than the +-0.007 seen before; a third seed shows whether 0.695 was a lucky draw.",
+      "non_course": false,
+      "overrides": {
+        "SEED": "123"
+      },
+      "status": "submitted",
+      "run_dir": "kaggle_runs/20261007_104917/runs/small_20261007_084051",
+      "public_score": "0.67711",
+      "submission_no": 26
+    },
+    {
+      "name": "lr-3e-4",
+      "change": "Learning rate 3e-4 instead of 1e-3",
+      "why": "The other side of lr-3e-3; label smoothing and SGD both changed the SeaLake decision, so the optimisation details matter here.",
+      "non_course": false,
+      "overrides": {
+        "LR": "3e-4"
+      },
+      "status": "submitted",
+      "run_dir": "kaggle_runs/20261007_110138/runs/small_20261007_085240",
+      "public_score": "0.68928",
+      "submission_no": 27
+    },
+    {
+      "name": "dropout-0.2",
+      "change": "Dropout 0.2 instead of 0.3",
+      "why": "Single-setting counterpart to more-regularisation (which changes dropout and weight decay together).",
+      "non_course": false,
+      "overrides": {
+        "DROPOUT": "0.2"
+      },
+      "status": "trained",
+      "run_dir": "kaggle_runs/20261007_111202/runs/small_20261007_090247"
+    },
+    {
+      "name": "no-tta",
+      "change": "USE_TTA False (no test-time flips/rotations)",
+      "why": "Check that TTA helps under the domain shift; it has never been switched off on Kaggle.",
+      "non_course": false,
+      "overrides": {
+        "USE_TTA": "False"
+      },
+      "status": "pending"
+    },
+    {
+      "name": "more-regularisation",
+      "change": "Dropout 0.5 and weight decay 5e-4 (from 0.3 and 1e-4)",
+      "why": "Stronger regularisation can generalise better to shifted data.",
+      "non_course": false,
+      "overrides": {
+        "DROPOUT": "0.5",
+        "WEIGHT_DECAY": "5e-4"
+      },
+      "status": "pending"
+    }
+  ]
+}

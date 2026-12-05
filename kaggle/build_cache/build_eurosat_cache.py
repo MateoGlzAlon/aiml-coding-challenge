@@ -2,7 +2,7 @@
 # rasterio, and saves the whole training set as three files under /kaggle/working:
 #   X_ms.npy (27000, 64, 64, 13) uint16, y.npy (27000,) int64, classes.json
 #
-# This mirrors Section 1 of small_track_colab.ipynb (same URL, same md5, same band
+# This mirrors Section 1 of eurosat_colab.ipynb (same URL, same md5, same band
 # layout), just pointed at Kaggle's filesystem instead of Google Drive. Kaggle's
 # machines have more RAM than the team's laptops, which is the whole reason this
 # build runs here instead of locally. Output becomes a private Kaggle Dataset

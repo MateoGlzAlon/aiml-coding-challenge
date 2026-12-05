@@ -1,0 +1,56 @@
+[10:20:42] lr-3e-3: public 0.69396 (submission #23)
+[10:20:43] training batch-64: Batch size 64 instead of 128
++ /home/mateo/Documents/GitHub/aiml-coding-challenge/.venv/bin/python -m kaggle kernels push -p /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle/small_track
+Kernel version 27 successfully pushed.  Please check progress at https://www.kaggle.com/code/mateogonzalezalonso/eurosat-small-track
+[10:20:46] status: RUNNING
+[10:31:06] status: COMPLETE
++ /home/mateo/Documents/GitHub/aiml-coding-challenge/.venv/bin/python -m kaggle kernels output mateogonzalezalonso/eurosat-small-track -p /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103106
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103106/experiment_log.csv
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103106/runs/small_20261007_082117/config.json
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103106/runs/small_20261007_082117/confusion_matrix.png
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103106/runs/small_20261007_082117/curves.png
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103106/runs/small_20261007_082117/history.csv
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103106/runs/small_20261007_082117/norm_stats.npz
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103106/runs/small_20261007_082117/small_best.pt
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103106/runs/small_20261007_082117/submission_small.csv
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103106/sample_submission.csv
+Kernel log downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103106/eurosat-small-track.log 
+[10:31:11] batch-64: trained -> kaggle_runs/20261007_103106/runs/small_20261007_082117
+[10:31:36] batch-64: public 0.67664 (submission #24)
+[10:31:37] training drop-b01-only: Drop only B01 (keep B09)
++ /home/mateo/Documents/GitHub/aiml-coding-challenge/.venv/bin/python -m kaggle kernels push -p /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle/small_track
+Kernel version 28 successfully pushed.  Please check progress at https://www.kaggle.com/code/mateogonzalezalonso/eurosat-small-track
+[10:31:40] status: QUEUED
+[10:32:11] status: RUNNING
+[10:39:56] status: COMPLETE
++ /home/mateo/Documents/GitHub/aiml-coding-challenge/.venv/bin/python -m kaggle kernels output mateogonzalezalonso/eurosat-small-track -p /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103956
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103956/experiment_log.csv
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103956/runs/small_20261007_083302/config.json
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103956/runs/small_20261007_083302/confusion_matrix.png
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103956/runs/small_20261007_083302/curves.png
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103956/runs/small_20261007_083302/history.csv
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103956/runs/small_20261007_083302/norm_stats.npz
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103956/runs/small_20261007_083302/small_best.pt
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103956/runs/small_20261007_083302/submission_small.csv
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103956/sample_submission.csv
+Kernel log downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_103956/eurosat-small-track.log 
+[10:40:02] drop-b01-only: trained -> kaggle_runs/20261007_103956/runs/small_20261007_083302
+[10:40:27] drop-b01-only: public 0.67197 (submission #25)
+[10:40:28] training seed-123: Same settings, seed 123 instead of 42
++ /home/mateo/Documents/GitHub/aiml-coding-challenge/.venv/bin/python -m kaggle kernels push -p /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle/small_track
+Kernel version 29 successfully pushed.  Please check progress at https://www.kaggle.com/code/mateogonzalezalonso/eurosat-small-track
+[10:40:31] status: RUNNING
+[10:49:17] status: COMPLETE
++ /home/mateo/Documents/GitHub/aiml-coding-challenge/.venv/bin/python -m kaggle kernels output mateogonzalezalonso/eurosat-small-track -p /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_104917
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_104917/experiment_log.csv
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_104917/runs/small_20261007_084051/config.json
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_104917/runs/small_20261007_084051/confusion_matrix.png
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_104917/runs/small_20261007_084051/curves.png
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_104917/runs/small_20261007_084051/history.csv
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_104917/runs/small_20261007_084051/norm_stats.npz
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_104917/runs/small_20261007_084051/small_best.pt
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_104917/runs/small_20261007_084051/submission_small.csv
+Output file downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_104917/sample_submission.csv
+Kernel log downloaded to /home/mateo/Documents/GitHub/aiml-coding-challenge/kaggle_runs/20261007_104917/eurosat-small-track.log 
+[10:49:22] seed-123: trained -> kaggle_runs/20261007_104917/runs/small_20261007_084051
+[10:49:22] finished: 3 submissions this session
