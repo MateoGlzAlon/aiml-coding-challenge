@@ -1,6 +1,6 @@
 # Course material (HSG-AIML-Teaching/ML2026-Lab) is a git submodule in ML2026-Lab.
 .DEFAULT_GOAL := help
-.PHONY: help setup update kaggle-venv kaggle-status kaggle-cache-build kaggle-cache-wait kaggle-cache-download kaggle-cache-dataset kaggle-cache submit archive
+.PHONY: help setup update kaggle-venv kaggle-status kaggle-cache-build kaggle-cache-wait kaggle-cache-download kaggle-cache-dataset kaggle-cache submit archive final-submission
 
 help: ## List the available targets
 	@grep -E '^[a-z][a-z0-9-]*:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-20s %s\n", $$1, $$2}'
@@ -66,3 +66,9 @@ submit: ## Train the notebook on Kaggle and submit its CSV (TRACK=small|medium; 
 
 archive: ## Archive the latest Kaggle submission (N=3: the latest 3): CSV, notebook copy, README, SUBMISSIONS.md entry
 	.venv/bin/python scripts/archive_latest.py -n $(or $(N),1)
+
+final-submission: ## Copy the current notebook into final_submission/ and zip the folder for Canvas
+	cp eurosat_colab.ipynb final_submission/
+	rm -f final_submission.zip
+	zip -qr final_submission.zip final_submission
+	@ls -lh final_submission.zip

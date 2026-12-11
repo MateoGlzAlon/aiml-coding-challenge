@@ -372,7 +372,7 @@ With `ADABN`, the adapted weights are saved as `<track>_best_adabn.pt`. With `WR
 
 **What it does.** With `SUBMIT = True`, it uploads the CSV to Kaggle with a message listing the settings, then appends a line to `experiment_log.csv`. Smoke-test runs are never submitted. On Kaggle, `SUBMIT` is forced to `False`; you submit afterwards from your machine (see [KAGGLE_WORKFLOW.md](KAGGLE_WORKFLOW.md)).
 
-**Watch out on Colab.** The notebook ships with `SUBMIT = True`, so running it top to bottom on Colab submits automatically. The team has 15 submissions per day. Set it to `False` while experimenting.
+**On Colab.** The notebook ships with `SUBMIT = False`, so a run does not upload anything. Set it to `True` to submit; the team has 15 submissions per day.
 
 **Every submission is documented:** an entry in [SUBMISSIONS.md](SUBMISSIONS.md), and a folder `submissions/<track>/NNN_<run>/` (`small/` or `medium/`) with the notebook, the CSV, the config and the weights, made with `make archive` right after submitting.
 
@@ -386,9 +386,9 @@ With `ADABN`, the adapted weights are saved as `<track>_best_adabn.pt`. With `WR
 
 ---
 
-## 14. What to try next
+## 14. Results
 
-The notebook's text here dates from 5 Oct; the current state is in [SUBMISSIONS.md](SUBMISSIONS.md).
+The notebook's Section 14 lists the results of all experiments; the full log is in [SUBMISSIONS.md](SUBMISSIONS.md). What to try next:
 
 - **Seed noise is larger than the notebook says.** The same settings with seeds 42, 7 and 123 scored 0.695, 0.682 and 0.677: a spread of about 0.018. So a change has to gain more than about 0.015–0.02 before you can believe it. #9's 0.695 was a lucky draw.
 - **Tuning is used up.** Twelve runs (other seeds and one-setting changes) landed between 0.672 and 0.700. Validation accuracy didn't track the public score.

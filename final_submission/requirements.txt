@@ -1,0 +1,12 @@
+# Packages used by eurosat_colab.ipynb besides PyTorch (torch >= 1.10).
+# Versions of the Google Colab runtime in which both checkpoints reproduced their CSVs (11 Dec 2026).
+# Colab and Kaggle preinstall all of them except rasterio and kaggle, which the notebook installs itself.
+numpy==2.4.6
+pandas==2.2.3
+matplotlib==3.10.0
+seaborn==0.13.2
+scikit-learn==1.6.1
+rasterio==1.5.2
+kaggle==2.2.5
+ipython>=5.5.0
+jupyter>=1.0.0

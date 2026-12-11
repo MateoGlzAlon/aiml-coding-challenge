@@ -15,6 +15,7 @@ Files:
 - `eurosat_colab.ipynb`: the pipeline for both tracks; `TRACK` (first line of cell ② at the top) picks `"small"` (`SmallCNN`) or `"medium"` (`ResNet`, Lab 4). It runs in Colab, with data cached on Google Drive (`MyDrive/eurosat/`).
 - `NOTEBOOK_GUIDE.md`: section-by-section explanation of the notebook for the team. Update it when a section or a setting changes.
 - `proposals/`: written improvement proposals.
+- `final_submission/`: the Canvas package (README, requirements, notebook copy, CSVs and checkpoints of #22 small and #28 medium). `make final-submission` refreshes the notebook copy and builds `final_submission.zip`.
 - `ML2026-Lab/`: git submodule with the official course labs. Read-only; never edit it.
 
 ## Rule: use the course's tools and methods
@@ -65,7 +66,8 @@ After a fresh clone, run `make setup` (or clone with `--recurse-submodules`).
 ## Notebook conventions
 
 - **Section headings:** sections are markdown headings `## N. Title`. `run_sections(...)` finds cells by these numbers, so keep the format.
-- **Settings:** all settings live in Section 3 and are saved to each run's `config.json`. **CHECK** marks output to verify; **CHOOSE** marks a setting to experiment with.
+- **Settings:** all settings live in Section 3 and are saved to each run's `config.json`.
+- **Documentation:** the notebook's markdown and comments document the submission for the graders (approach, results, reproduction), not how to use the notebook. Team instructions belong in `NOTEBOOK_GUIDE.md`.
 - **Parameter limit:** Section 7 asserts the track's limit (`MAX_PARAMS`: 1,000,000 small, 10,000,000 medium). Keep it; the TAs check it.
 - **Tracks:** `TRACK` is the one setting outside Section 3: it is the first line of cell ② ("Run everything") at the top, so it's the first thing to change; Section 3 only checks it. It prefixes `RUN_NAME` and the run files (`<track>_best.pt`, `submission_<track>.csv`); the scripts read the track from the run's `config.json`. A medium experiment in the queue is `"overrides": {"TRACK": "\"medium\""}`; a one-off medium run is `make submit TRACK=medium` (or `scripts/kaggle_run.py --set 'TRACK="medium"'` without `--submit`).
 - **Reproducibility:** Section 13 must rebuild the submitted CSV from the run's saved files (rubric). Anything a new test-time step needs (statistics, lookup tables, adapted weights) must be saved in `RUN_DIR` and loaded there.
